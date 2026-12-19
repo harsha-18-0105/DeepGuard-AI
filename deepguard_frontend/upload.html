@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Image | DeepGuard AI</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <!-- Shared Dashboard CSS -->
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body style="background-color: #0b0f19; color: #f8fafc; font-family: 'Poppins', sans-serif; margin: 0; min-height: 100vh;">
+
+<div class="dashboard-layout" style="display: flex; min-height: 100vh;">
+
+    <!-- ==========================================
+                      SIDEBAR
+    =========================================== -->
+    <aside class="sidebar" style="width: 250px; background: #0f172a; border-right: 1px solid rgba(255,255,255,0.06); padding: 24px; display: flex; flex-direction: column; justify-content: space-between;">
+        <div>
+            <!-- Logo -->
+            <div style="display: flex; align-items: center; gap: 10px; font-size: 1.2rem; font-weight: 700; color: #818cf8; margin-bottom: 30px;">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span style="color: #fff;">DeepGuard AI</span>
+            </div>
+
+            <!-- Navigation -->
+            <nav style="display: flex; flex-direction: column; gap: 8px;">
+                <p style="font-size: 0.75rem; color: #64748b; font-weight: 600; margin: 10px 0 5px 8px; letter-spacing: 0.5px;">MAIN MENU</p>
+                <a href="dashboard.html" style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 8px; color: #94a3b8; text-decoration: none; font-size: 0.9rem;">
+                    <i class="fa-solid fa-chart-pie"></i> Dashboard
+                </a>
+                <a href="upload.html" style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 8px; background: rgba(99,102,241,0.15); color: #818cf8; text-decoration: none; font-weight: 600; font-size: 0.9rem;">
+                    <i class="fa-solid fa-cloud-arrow-up"></i> Upload Image
+                </a>
+                <a href="history.html" style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 8px; color: #94a3b8; text-decoration: none; font-size: 0.9rem;">
+                    <i class="fa-solid fa-clock-rotate-left"></i> History
+                </a>
+                <a href="result.html" style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 8px; color: #94a3b8; text-decoration: none; font-size: 0.9rem;">
+                    <i class="fa-solid fa-file-circle-check"></i> Results
+                </a>
+
+                <p style="font-size: 0.75rem; color: #64748b; font-weight: 600; margin: 18px 0 5px 8px; letter-spacing: 0.5px;">ACCOUNT</p>
+                <a href="about.html" style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 8px; color: #94a3b8; text-decoration: none; font-size: 0.9rem;">
+                    <i class="fa-solid fa-circle-info"></i> About
+                </a>
+                <a href="contact.html" style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 8px; color: #94a3b8; text-decoration: none; font-size: 0.9rem;">
+                    <i class="fa-solid fa-headset"></i> Support
+                </a>
+            </nav>
+        </div>
+
+        <div>
+            <a href="dashboard.html" style="display: flex; align-items: center; gap: 10px; color: #64748b; text-decoration: none; font-size: 0.85rem;">
+                <i class="fa-solid fa-arrow-left"></i> Back to Dashboard
+            </a>
+        </div>
+    </aside>
+
+    <!-- ==========================================
+                    MAIN WORKSPACE
+    =========================================== -->
+    <main style="flex: 1; padding: 36px; display: flex; flex-direction: column; align-items: center;">
+        
+        <div style="width: 100%; max-width: 820px;">
+            
+            <header style="margin-bottom: 28px;">
+                <h1 style="font-size: 1.8rem; margin: 0 0 6px 0; font-weight: 700;">Forensic Image Verification</h1>
+                <p style="color: #94a3b8; font-size: 0.9rem; margin: 0;">Upload facial media for multi-face isolation, deepfake classification, and Grad-CAM explainability.</p>
+            </header>
+
+            <!-- Card Box -->
+            <div style="background: rgba(22, 27, 46, 0.7); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; padding: 28px; backdrop-filter: blur(10px);">
+                
+                <!-- Dropzone Area -->
+                <div id="dropZone" style="border: 2px dashed rgba(99, 102, 241, 0.4); border-radius: 12px; padding: 45px 20px; text-align: center; cursor: pointer; transition: all 0.2s ease; background: rgba(15, 23, 42, 0.5);">
+                    
+                    <!-- Empty Placeholder State -->
+                    <div id="uploadPlaceholder">
+                        <i class="fa-solid fa-cloud-arrow-up" style="font-size: 3rem; color: #818cf8; margin-bottom: 14px;"></i>
+                        <h3 style="margin: 0 0 6px 0; font-size: 1.15rem; color: #fff;">Click or Drag & Drop Target Image</h3>
+                        <p style="color: #64748b; font-size: 0.85rem; margin: 0 0 18px 0;">Supports JPG, PNG, WEBP (Max 10 MB)</p>
+                        
+                        <button type="button" id="browseBtn" style="background: rgba(99, 102, 241, 0.25); border: 1px solid rgba(99, 102, 241, 0.4); color: #c7d2fe; padding: 9px 22px; border-radius: 8px; font-weight: 600; cursor: pointer; font-family: inherit;">
+                            Browse Local Files
+                        </button>
+                    </div>
+
+                    <!-- Selected Image Preview State -->
+                    <div id="previewContainer" style="display: none; flex-direction: column; align-items: center; gap: 16px;">
+                        <img id="previewDisplay" src="" alt="Selected Target" style="max-height: 250px; max-width: 100%; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); object-fit: contain;">
+                        
+                        <div style="display: flex; align-items: center; gap: 16px; background: rgba(15,23,42,0.85); padding: 8px 18px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.06);">
+                            <span id="fileNameDisplay" style="font-size: 0.88rem; color: #e2e8f0; font-weight: 500;">target.jpg</span>
+                            <span id="fileSizeDisplay" style="font-size: 0.78rem; color: #64748b;">0 KB</span>
+                            <button type="button" id="clearFileBtn" style="background: none; border: none; color: #ef4444; cursor: pointer; padding: 4px; font-size: 1rem;">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Hidden File Input -->
+                    <input type="file" id="fileSelector" accept="image/jpeg,image/png,image/webp" style="display: none;">
+                </div>
+
+                <!-- Analysis Trigger Button -->
+                <button type="button" id="startVerifyBtn" disabled style="width: 100%; margin-top: 24px; padding: 14px; background: #4f46e5; border: none; border-radius: 10px; color: #fff; font-size: 1rem; font-weight: 600; cursor: not-allowed; opacity: 0.6; display: flex; align-items: center; justify-content: center; gap: 10px; font-family: inherit; transition: opacity 0.2s ease;">
+                    <i class="fa-solid fa-magnifying-glass-chart"></i>
+                    Analyze Image
+                </button>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<!-- Script -->
+<script src="js/upload.js"></script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis History | DeepGuard AI</title>
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <!-- History CSS -->
+    <link rel="stylesheet" href="css/history.css">
+</head>
+<body>
+<div class="history-layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-logo">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>DeepGuard AI</span>
+        </div>
+        <nav class="sidebar-nav">
+            <p class="nav-title">MAIN MENU</p>
+            <a href="dashboard.html" class="nav-item">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="dashboard.html" class="nav-item">
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+                <span>Upload Image</span>
+            </a>
+            <a href="history.html" class="nav-item active">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                <span>History</span>
+            </a>
+            <a href="result.html" class="nav-item">
+                <i class="fa-solid fa-file-circle-check"></i>
+                <span>Results</span>
+            </a>
+            <p class="nav-title second-title">ACCOUNT</p>
+            <a href="about.html" class="nav-item">
+                <i class="fa-solid fa-circle-info"></i>
+                <span>About</span>
+            </a>
+            <a href="contact.html" class="nav-item">
+                <i class="fa-solid fa-headset"></i>
+                <span>Support</span>
+            </a>
+        </nav>
+        <div class="sidebar-bottom">
+            <a href="#" class="settings-link"><i class="fa-solid fa-gear"></i> Settings</a>
+            <a href="index.html" class="logout-link"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <header class="dashboard-header">
+            <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+            <div class="header-title">
+                <h2>Analysis History</h2>
+                <p>View your previous image verification results from the database</p>
+            </div>
+            <div class="header-user">
+                <div class="user-profile">
+                    <div class="user-avatar"><i class="fa-solid fa-database"></i></div>
+                    <div class="user-details">
+                        <strong>DeepGuard Audit</strong>
+                        <small>SQLite Connected</small>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <section class="history-content">
+            <!-- Page Heading -->
+            <div class="page-heading">
+                <div>
+                    <span class="history-label"><i class="fa-solid fa-clock-rotate-left"></i> VERIFICATION AUDIT LOG</span>
+                    <h1>Your Analysis History</h1>
+                    <p>Review previously analyzed images stored in the local SQLite engine.</p>
+                </div>
+                <a href="dashboard.html" class="new-analysis-btn">
+                    <i class="fa-solid fa-plus"></i> New Analysis
+                </a>
+            </div>
+
+            <!-- SUMMARY CARDS -->
+            <div class="summary-grid">
+                <div class="summary-card">
+                    <div class="summary-icon purple"><i class="fa-solid fa-images"></i></div>
+                    <div>
+                        <span>Total Analyses</span>
+                        <strong id="totalAnalyses">0</strong>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-icon green"><i class="fa-solid fa-circle-check"></i></div>
+                    <div>
+                        <span>Authentic Images</span>
+                        <strong id="authenticImages">0</strong>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-icon red"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                    <div>
+                        <span>Deepfake Detected</span>
+                        <strong id="deepfakeImages">0</strong>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-icon blue"><i class="fa-solid fa-chart-line"></i></div>
+                    <div>
+                        <span>Average Confidence</span>
+                        <strong id="avgConfidence">0.0%</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FILTER BAR -->
+            <div class="history-toolbar">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="searchInput" placeholder="Search by file name or verdict...">
+                </div>
+                <div class="filter-box">
+                    <label for="resultFilter">Result</label>
+                    <select id="resultFilter">
+                        <option value="all">All Results</option>
+                        <option value="authentic">Authentic</option>
+                        <option value="deepfake">Deepfake</option>
+                    </select>
+                </div>
+                <div class="filter-box">
+                    <label for="sortFilter">Sort</label>
+                    <select id="sortFilter">
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- HISTORY TABLE -->
+            <div class="history-card">
+                <div class="card-heading">
+                    <div>
+                        <h2>Audit Records</h2>
+                        <p>Real-time records from backend</p>
+                    </div>
+                    <span class="record-count" id="recordCount">Loading records...</span>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Thumbnail</th>
+                                <th>File Name</th>
+                                <th>Verdict</th>
+                                <th>Confidence</th>
+                                <th>Latency</th>
+                                <th>Timestamp</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyTable">
+                            <!-- Populated dynamically via history.js -->
+                        </tbody>
+                    </table>
+
+                    <div class="no-results" id="noResults">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <h3>No results found</h3>
+                        <p>No matching verification logs found.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+<script src="js/auth.js"></script>
+<script src="js/user-history.js"></script>
+<script src="js/history.js"></script>
+</body>
+</html>

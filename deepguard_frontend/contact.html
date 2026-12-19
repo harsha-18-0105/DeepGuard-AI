@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | DeepGuard AI</title>
+
+    <link rel="stylesheet" href="css/contact.css">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <a href="index.html" class="logo">
+            <i class="fa-solid fa-shield-halved"></i>
+            Deep<span>Guard AI</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="features.html">Features</a>
+            <a href="demo.html">Demo</a>
+            <a href="about.html">About</a>
+            <a href="contact.html" class="active">Contact</a>
+        </nav>
+
+        <div class="nav-buttons">
+            <a href="login.html" class="login-btn">Login</a>
+            <a href="login.html" class="started-btn">Get Started</a>
+        </div>
+    </header>
+
+    <!-- CONTACT PAGE -->
+    <main class="contact-section">
+
+        <div class="page-heading">
+            <span class="tag">
+                <i class="fa-solid fa-headset"></i> Get In Touch
+            </span>
+
+            <h1>Contact <span>DeepGuard AI</span></h1>
+
+            <p>
+                Have questions, suggestions, or need assistance?
+                Send us a message. We would love to hear from you.
+            </p>
+        </div>
+
+        <div class="contact-container">
+
+            <!-- CONTACT INFORMATION -->
+            <section class="contact-info">
+                <h2>Let's Connect</h2>
+
+                <p>
+                    Reach out to the DeepGuard AI team for general enquiries,
+                    technical support, feedback, or assistance.
+                </p>
+
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+                    <div>
+                        <h3>Email</h3>
+                        <p>YOUR_EMAIL@example.com</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <div>
+                        <h3>Platform</h3>
+                        <p>DeepGuard AI<br>AI-Powered Image Verification</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                    <div>
+                        <h3>Support</h3>
+                        <p>Send us your questions or feedback anytime.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CONTACT FORM -->
+            <section class="contact-form">
+                <h2>Send Us a Message</h2>
+
+                <p class="form-description">
+                    Fill in the details below to contact our team.
+                </p>
+
+                <form id="contactForm">
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input
+                                type="text"
+                                id="name"
+                                name="name"
+                                placeholder="Enter your name"
+                                maxlength="100"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="Enter your email"
+                                maxlength="254"
+                                required>
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+
+                        <select id="subject" name="subject" required>
+                            <option value="">Select subject</option>
+                            <option value="General Enquiry">General Enquiry</option>
+                            <option value="Technical Support">Technical Support</option>
+                            <option value="Report an Issue">Report an Issue</option>
+                            <option value="Feedback">Feedback</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message</label>
+
+                        <textarea
+                            id="message"
+                            name="message"
+                            placeholder="Write your message..."
+                            maxlength="5000"
+                            required></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="contactSubmitBtn">
+                        Send Message
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+
+                    <p class="form-note" id="formStatus" role="status" aria-live="polite">
+                        Your message will be submitted to the DeepGuard AI team.
+                    </p>
+
+                </form>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        © 2026 <span>DeepGuard AI</span>. All Rights Reserved.
+    </footer>
+
+    <!-- CONTACT FORM BACKEND CONNECTION -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+
+            const contactForm = document.getElementById("contactForm");
+            const submitButton = document.getElementById("contactSubmitBtn");
+            const formStatus = document.getElementById("formStatus");
+
+            contactForm.addEventListener("submit", async (event) => {
+
+                event.preventDefault();
+
+                const name = document.getElementById("name").value.trim();
+                const email = document.getElementById("email").value.trim();
+                const subject = document.getElementById("subject").value;
+                const message = document.getElementById("message").value.trim();
+
+                if (!name || !email || !subject || !message) {
+                    formStatus.textContent = "Please fill in all fields.";
+                    return;
+                }
+
+                const originalButtonHTML = submitButton.innerHTML;
+
+                submitButton.disabled = true;
+                submitButton.textContent = "Sending...";
+                formStatus.textContent = "Submitting your message...";
+
+                try {
+
+                    const response = await fetch(
+                        "http://127.0.0.1:5000/api/contact",
+                        {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json"
+                            },
+                            body: JSON.stringify({
+                                name: name,
+                                email: email,
+                                subject: subject,
+                                message: message
+                            })
+                        }
+                    );
+
+                    const result = await response.json();
+
+                    if (!response.ok) {
+                        throw new Error(
+                            result.error || "Unable to submit your message."
+                        );
+                    }
+
+                    formStatus.textContent =
+                        "Your message has been submitted successfully!";
+
+                    contactForm.reset();
+
+                } catch (error) {
+
+                    console.error("Contact Form Error:", error);
+
+                    formStatus.textContent =
+                        error.message || "Unable to connect to the server. Please try again.";
+
+                } finally {
+
+                    submitButton.disabled = false;
+                    submitButton.innerHTML = originalButtonHTML;
+
+                }
+
+            });
+
+        });
+    </script>
+
+</body>
+</html>

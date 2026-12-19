@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Live Demo | DeepGuard AI</title>
+    <!-- Google Font -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/demo.css">
+</head>
+<body>
+<!-- =====================================================
+                    NAVBAR
+===================================================== -->
+<header class="navbar-wrapper">
+    <nav class="navbar">
+        <!-- Logo -->
+        <a href="index.html" class="logo">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>DeepGuard AI</span>
+        </a>
+        <!-- Navigation -->
+        <ul class="nav-menu">
+            <li>
+                <a href="index.html">
+                    Home
+                </a>
+            </li>
+            <li>
+                <a href="features.html">
+                    Features
+                </a>
+            </li>
+            <li>
+                <a href="demo.html" class="active">
+                    Demo
+                </a>
+            </li>
+            <li>
+                <a href="about.html">
+                    About
+                </a>
+            </li>
+            <li>
+                <a href="contact.html">
+                    Contact
+                </a>
+            </li>
+        </ul>
+        <!-- Buttons -->
+        <div class="nav-buttons">
+            <a href="login.html"
+               class="login-btn">
+                Login
+            </a>
+            <a href="register.html"
+               class="signup-btn">
+                Get Started
+            </a>
+        </div>
+        <!-- Mobile Menu -->
+        <button
+            class="mobile-menu-btn"
+            id="mobileMenuBtn">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    </nav>
+</header>
+<!-- =====================================================
+                    PAGE HERO
+===================================================== -->
+<section class="demo-hero">
+    <span class="section-label">
+        <i class="fa-solid fa-flask"></i>
+        INTERACTIVE DEMO
+    </span>
+    <h1>
+        Experience
+        <span>
+            DeepGuard AI
+        </span>
+    </h1>
+    <p>
+        Upload an image and explore how the DeepGuard AI
+        verification interface works.
+    </p>
+</section>
+<!-- =====================================================
+                    DEMO CONTAINER
+===================================================== -->
+<main class="demo-container">
+    <!-- =================================================
+                    UPLOAD AREA
+    ================================================== -->
+    <section class="demo-card upload-card"
+             id="uploadCard">
+        <div class="card-header">
+            <div>
+                <span class="small-label">
+                    STEP 01
+                </span>
+                <h2>
+                    Upload an Image
+                </h2>
+                <p>
+                    Choose an image to start the demonstration.
+                </p>
+            </div>
+            <div class="step-icon">
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+            </div>
+        </div>
+        <!-- Drop Zone -->
+        <div class="drop-zone"
+             id="dropZone">
+            <div class="upload-icon">
+                <i class="fa-solid fa-image"></i>
+            </div>
+            <h3>
+                Drag & Drop Your Image
+            </h3>
+            <p>
+                or click below to browse your computer
+            </p>
+            <button
+                class="browse-btn"
+                id="browseBtn">
+                <i class="fa-solid fa-folder-open"></i>
+                Choose Image
+            </button>
+            <input
+                type="file"
+                id="imageInput"
+                accept="image/*"
+                hidden>
+            <small>
+                Supported formats:
+                JPG, JPEG, PNG, WEBP
+            </small>
+        </div>
+        <!-- Preview -->
+        <div class="preview-area"
+             id="previewArea">
+            <div class="preview-image-box">
+                <img
+                    id="previewImage"
+                    src=""
+                    alt="Selected Image">
+            </div>
+            <div class="preview-details">
+                <span class="small-label">
+                    SELECTED IMAGE
+                </span>
+                <h3 id="fileName">
+                    image.jpg
+                </h3>
+                <p id="fileSize">
+                    0 KB
+                </p>
+                <div class="preview-actions">
+                    <button
+                        class="remove-btn"
+                        id="removeBtn">
+                        <i class="fa-solid fa-trash"></i>
+                        Remove
+                    </button>
+                    <button
+                        class="analyze-btn"
+                        id="analyzeBtn">
+                        <i class="fa-solid fa-microscope"></i>
+                        Analyze Image
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- =================================================
+                    ANALYSIS AREA
+    ================================================== -->
+    <section class="demo-card analysis-card"
+             id="analysisCard">
+        <div class="card-header">
+            <div>
+                <span class="small-label">
+                    STEP 02
+                </span>
+                <h2>
+                    AI Analysis
+                </h2>
+                <p>
+                    DeepGuard analyzes the selected image.
+                </p>
+            </div>
+            <div class="step-icon purple">
+                <i class="fa-solid fa-microchip"></i>
+            </div>
+        </div>
+        <!-- Analysis Waiting -->
+        <div class="analysis-waiting"
+             id="analysisWaiting">
+            <div class="waiting-icon">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <h3>
+                Ready for Analysis
+            </h3>
+            <p>
+                Upload an image above to begin.
+            </p>
+        </div>
+        <!-- Loading -->
+        <div class="analysis-loading"
+             id="analysisLoading">
+            <div class="loader">
+                <div></div>
+            </div>
+            <h3>
+                Analyzing Image...
+            </h3>
+            <p id="loadingText">
+                Initializing verification pipeline
+            </p>
+            <div class="progress-container">
+                <div
+                    class="progress-bar"
+                    id="progressBar">
+                </div>
+            </div>
+            <span
+                class="progress-value"
+                id="progressValue">
+                0%
+            </span>
+        </div>
+        <!-- Analysis Result -->
+        <div class="analysis-result"
+             id="analysisResult">
+            <div class="result-header">
+                <div>
+                    <span class="small-label">
+                        STEP 03
+                    </span>
+                    <h3>
+                        Analysis Complete
+                    </h3>
+                </div>
+                <span class="status-badge">
+                    <i class="fa-solid fa-circle-check"></i>
+                    Verified
+                </span>
+            </div>
+            <!-- Main Score -->
+            <div class="main-score">
+                <div class="score-circle">
+                    <div>
+                        <strong id="authenticityScore">
+                            94.8%
+                        </strong>
+                        <span>
+                            Authentic
+                        </span>
+                    </div>
+                </div>
+                <div class="score-info">
+                    <h3>
+                        Image appears authentic
+                    </h3>
+                    <p>
+                        The demonstration model indicates
+                        a high probability of authenticity.
+                    </p>
+                </div>
+            </div>
+            <!-- Result Metrics -->
+            <div class="metrics-grid">
+                <div class="metric">
+                    <div class="metric-icon green">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <div>
+                        <span>
+                            Authenticity
+                        </span>
+                        <strong>
+                            94.8%
+                        </strong>
+                    </div>
+                </div>
+                <div class="metric">
+                    <div class="metric-icon purple">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <div>
+                        <span>
+                            AI Generated
+                        </span>
+                        <strong>
+                            5.2%
+                        </strong>
+                    </div>
+                </div>
+                <div class="metric">
+                    <div class="metric-icon red">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+                    <div>
+                        <span>
+                            Manipulation
+                        </span>
+                        <strong>
+                            3.1%
+                        </strong>
+                    </div>
+                </div>
+                <div class="metric">
+                    <div class="metric-icon blue">
+                        <i class="fa-solid fa-shield"></i>
+                    </div>
+                    <div>
+                        <span>
+                            Confidence
+                        </span>
+                        <strong>
+                            High
+                        </strong>
+                    </div>
+                </div>
+            </div>
+            <!-- Technical Details -->
+            <div class="technical-details">
+                <h4>
+                    Technical Analysis
+                </h4>
+                <div class="technical-grid">
+                    <div>
+                        <span>
+                            Image Format
+                        </span>
+                        <strong id="resultFormat">
+                            JPEG
+                        </strong>
+                    </div>
+                    <div>
+                        <span>
+                            Resolution
+                        </span>
+                        <strong>
+                            1920 × 1080
+                        </strong>
+                    </div>
+                    <div>
+                        <span>
+                            Metadata
+                        </span>
+                        <strong class="verified">
+                            Verified
+                        </strong>
+                    </div>
+                    <div>
+                        <span>
+                            Scan Status
+                        </span>
+                        <strong class="verified">
+                            Complete
+                        </strong>
+                    </div>
+                </div>
+            </div>
+            <!-- Actions -->
+            <div class="result-actions">
+                <button
+                    class="reset-btn"
+                    id="resetBtn">
+                    <i class="fa-solid fa-rotate-left"></i>
+                    Analyze Another
+                </button>
+                <a
+                    href="register.html"
+                    class="primary-btn">
+                    Create Free Account
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+    <!-- =================================================
+                    DEMO DISCLAIMER
+    ================================================== -->
+    <div class="demo-note">
+        <i class="fa-solid fa-circle-info"></i>
+        <div>
+            <strong>
+                Demonstration Mode
+            </strong>
+            <p>
+                This page currently demonstrates the
+                DeepGuard AI frontend workflow using
+                simulated analysis results. Actual
+                deepfake detection will be provided by
+                the AI model and backend API after integration.
+            </p>
+        </div>
+    </div>
+</main>
+<!-- =====================================================
+                    FOOTER
+===================================================== -->
+<footer class="footer">
+    <div class="footer-content">
+        <div class="footer-brand">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>
+                    DeepGuard AI
+                </span>
+            </a>
+            <p>
+                AI-powered image verification and
+                deepfake detection platform.
+            </p>
+        </div>
+        <div class="footer-links">
+            <a href="index.html">
+                Home
+            </a>
+            <a href="features.html">
+                Features
+            </a>
+            <a href="demo.html">
+                Demo
+            </a>
+            <a href="about.html">
+                About
+            </a>
+            <a href="contact.html">
+                Contact
+            </a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span>
+            © 2026 DeepGuard AI. All rights reserved.
+        </span>
+        <span>
+            AI-Based Image Verification System
+        </span>
+    </div>
+</footer>
+<!-- JavaScript -->
+<script src="js/demo.js"></script>
+</body>
+</html>

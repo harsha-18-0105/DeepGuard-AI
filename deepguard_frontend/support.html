@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support | DeepGuard AI</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <!-- Shared Dashboard CSS -->
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-logo">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>DeepGuard AI</span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <p class="nav-title">MAIN MENU</p>
+            <a href="dashboard.html" class="nav-item">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="history.html" class="nav-item">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                <span>History</span>
+            </a>
+            <a href="result.html" class="nav-item">
+                <i class="fa-solid fa-file-circle-check"></i>
+                <span>Results</span>
+            </a>
+
+            <p class="nav-title second-title">ACCOUNT</p>
+            <a href="about.html" class="nav-item">
+                <i class="fa-solid fa-circle-info"></i>
+                <span>About</span>
+            </a>
+            <a href="contact.html" class="nav-item active">
+                <i class="fa-solid fa-headset"></i>
+                <span>Support</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="#" class="settings-link">
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </a>
+            <a href="index.html" class="logout-link">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="dashboard-header">
+            <div class="header-title">
+                <h2>Forensic Support Desk</h2>
+                <p>Submit inquiries, false positive reports, or model feedback</p>
+            </div>
+            <div class="header-user">
+                <div class="user-profile">
+                    <div class="user-avatar">
+                        <i class="fa-solid fa-headset"></i>
+                    </div>
+                    <div class="user-details">
+                        <strong>Analyst Desk</strong>
+                        <small>Online</small>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="dashboard-content" style="max-width: 800px;">
+            <section class="recent-card">
+                <div class="recent-header">
+                    <div>
+                        <h3>Submit Support Ticket</h3>
+                        <p>Our engineering team investigates edge cases and verification anomalies</p>
+                    </div>
+                </div>
+
+<form id="supportForm" style="display: flex; flex-direction: column; gap: 18px; margin-top: 15px;">
+
+    <div>
+        <label for="analystName" style="display: block; font-size: 0.85rem; color: #94a3b8; margin-bottom: 8px;">
+            Analyst Name
+        </label>
+
+        <input
+            type="text"
+            id="analystName"
+            name="name"
+            required
+            maxlength="100"
+            placeholder="Your full name"
+            style="width: 100%; box-sizing: border-box; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 8px; padding: 12px 14px; color: #f8fafc; font-family: inherit; font-size: 0.9rem; outline: none;">
+    </div>
+
+    <div>
+        <label for="analystEmail" style="display: block; font-size: 0.85rem; color: #94a3b8; margin-bottom: 8px;">
+            Email Address
+        </label>
+
+        <input
+            type="email"
+            id="analystEmail"
+            name="email"
+            required
+            maxlength="254"
+            placeholder="analyst@domain.com"
+            style="width: 100%; box-sizing: border-box; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 8px; padding: 12px 14px; color: #f8fafc; font-family: inherit; font-size: 0.9rem; outline: none;">
+    </div>
+
+    <div>
+        <label for="caseDetails" style="display: block; font-size: 0.85rem; color: #94a3b8; margin-bottom: 8px;">
+            Case Details / Observation
+        </label>
+
+        <textarea
+            id="caseDetails"
+            name="details"
+            rows="4"
+            required
+            maxlength="5000"
+            placeholder="Specify Audit ID, artifact observation, or verification questions..."
+            style="width: 100%; box-sizing: border-box; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 8px; padding: 12px 14px; color: #f8fafc; font-family: inherit; font-size: 0.9rem; resize: vertical; outline: none;"></textarea>
+    </div>
+
+    <button
+        type="submit"
+        id="supportSubmitBtn"
+        class="choose-button"
+        style="width: auto; align-self: flex-start; cursor: pointer; border: none; padding: 10px 22px;">
+
+        <i class="fa-solid fa-paper-plane" style="margin-right: 8px;"></i>
+        Send Message
+    </button>
+
+    <p id="supportStatus" role="status" aria-live="polite"></p>
+
+</form>
+
+            </section>
+        </div>
+    </main>
+
+</div>
+
+<script src="js/auth.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    // Protect the Support Desk page
+    if (!Auth.requireAuth()) return;
+
+    const form = document.getElementById("supportForm");
+    const button = document.getElementById("supportSubmitBtn");
+    const status = document.getElementById("supportStatus");
+
+    const user = Auth.getUser();
+
+    // Automatically fill logged-in user's details
+    if (user) {
+        document.getElementById("analystName").value = user.name || "";
+        document.getElementById("analystEmail").value = user.email || "";
+    }
+
+    form.addEventListener("submit", async (event) => {
+
+        event.preventDefault();
+
+        const name = document.getElementById("analystName").value.trim();
+        const email = document.getElementById("analystEmail").value.trim();
+        const details = document.getElementById("caseDetails").value.trim();
+
+        if (!name || !email || !details) {
+            status.textContent = "Please fill in all fields.";
+            return;
+        }
+
+        const originalHTML = button.innerHTML;
+
+        button.disabled = true;
+        button.textContent = "Submitting...";
+        status.textContent = "Submitting your support ticket...";
+
+        try {
+            const response = await fetch(
+                Auth.getApiBase() + "/api/support",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": "Bearer " + Auth.getToken()
+                    },
+                    body: JSON.stringify({
+                        name: name,
+                        email: email,
+                        details: details
+                    })
+                }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    result.error || "Ticket submission failed."
+                );
+            }
+
+            status.textContent =
+                "Your support ticket was submitted successfully!";
+
+            form.reset();
+
+            if (user) {
+                document.getElementById("analystName").value = user.name || "";
+                document.getElementById("analystEmail").value = user.email || "";
+            }
+
+        } catch (error) {
+            console.error("Support Form Error:", error);
+            status.textContent =
+                error.message || "Unable to connect to the server.";
+
+        } finally {
+            button.disabled = false;
+            button.innerHTML = originalHTML;
+        }
+
+    });
+
+});
+</script>
+
+</body>
+</html>

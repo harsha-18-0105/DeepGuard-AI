@@ -1,0 +1,710 @@
+/* ==========================================================
+                    LARGE LAPTOP
+========================================================== */
+@media (max-width:1200px){
+.container{
+    width:95%;
+}
+.hero h1{
+    font-size:50px;
+}
+.feature-content h2{
+    font-size:40px;
+}
+.banner-container h2{
+    font-size:36px;
+}
+.contact-info h2{
+    font-size:38px;
+}
+.section-title h2{
+    font-size:38px;
+}
+}
+/* ==========================================================
+                    TABLET
+========================================================== */
+@media (max-width:992px){
+/* ---------------- NAVBAR ---------------- */
+.navbar{
+    flex-wrap:wrap;
+    height:auto;
+    padding:20px 0;
+}
+.nav-menu{
+    width:100%;
+    justify-content:center;
+    margin-top:20px;
+}
+.nav-buttons{
+    margin-top:20px;
+}
+/* ---------------- HERO ---------------- */
+.hero{
+    flex-direction:column;
+    text-align:center;
+    padding-top:170px;
+}
+.hero-left{
+    order:2;
+}
+.hero-right{
+    order:1;
+}
+.hero p{
+    margin:auto auto 35px;
+}
+.hero-buttons{
+    justify-content:center;
+}
+.hero-stats{
+    justify-content:center;
+}
+/* ---------------- FEATURES ---------------- */
+.feature-container{
+    flex-direction:column;
+}
+.feature-content{
+    text-align:center;
+}
+.feature-list{
+    grid-template-columns:1fr;
+}
+/* ---------------- DEMO ---------------- */
+.demo-container{
+    flex-direction:column;
+    text-align:center;
+}
+.demo-left{
+    order:2;
+}
+.demo-right{
+    order:1;
+}
+/* ---------------- CONTACT ---------------- */
+.contact-container{
+    flex-direction:column;
+}
+/* ---------------- CTA ---------------- */
+.banner-container{
+    flex-direction:column;
+    text-align:center;
+}
+/* ---------------- NEWSLETTER ---------------- */
+.newsletter-box{
+    flex-direction:column;
+    text-align:center;
+}
+/* ---------------- FOOTER ---------------- */
+.footer-container{
+    grid-template-columns:repeat(2,1fr);
+    gap:40px;
+}
+}
+/* ==========================================================
+                    TABLET PORTRAIT (768px)
+========================================================== */
+@media (max-width:768px){
+/* ---------------- GENERAL ---------------- */
+section{
+    padding:80px 0;
+}
+.section-title{
+    margin-bottom:50px;
+}
+.section-title h2{
+    font-size:32px;
+}
+.section-title p{
+    font-size:15px;
+}
+/* ---------------- NAVBAR ---------------- */
+.navbar{
+    flex-direction:column;
+    gap:20px;
+    padding:20px 0;
+}
+.nav-menu{
+    flex-wrap:wrap;
+    gap:20px;
+}
+.nav-buttons{
+    flex-direction:column;
+    width:100%;
+    align-items:center;
+}
+.login-btn,
+.signup-btn{
+    width:220px;
+    text-align:center;
+}
+/* ---------------- HERO ---------------- */
+.hero{
+    min-height:auto;
+    padding-top:180px;
+}
+.hero h1{
+    font-size:40px;
+}
+.hero p{
+    font-size:16px;
+}
+.hero-buttons{
+    flex-direction:column;
+    gap:15px;
+}
+.primary-btn,
+.secondary-btn{
+    width:250px;
+    text-align:center;
+    margin-left:0;
+}
+.analysis-card{
+    width:100%;
+    max-width:420px;
+}
+.hero-stats{
+    flex-direction:column;
+    align-items:center;
+}
+.stat-box{
+    width:260px;
+}
+/* ---------------- SERVICES ---------------- */
+.service-grid{
+    grid-template-columns:1fr;
+}
+/* ---------------- WORKFLOW ---------------- */
+.workflow-grid{
+    grid-template-columns:1fr;
+}
+/* ---------------- DEMO ---------------- */
+.upload-box{
+    padding:35px;
+}
+.demo-left h2{
+    font-size:34px;
+}
+/* ---------------- FEATURES ---------------- */
+.feature-content h2{
+    font-size:34px;
+}
+.feature-image{
+    width:100%;
+}
+.feature-list{
+    grid-template-columns:1fr;
+}
+/* ---------------- STATS ---------------- */
+.stats-grid{
+    grid-template-columns:repeat(2,1fr);
+}
+/* ---------------- TESTIMONIALS ---------------- */
+.testimonial-grid{
+    grid-template-columns:1fr;
+}
+/* ---------------- NEWSLETTER ---------------- */
+.newsletter-box{
+    padding:40px;
+}
+.newsletter-form{
+    flex-direction:column;
+    width:100%;
+}
+.newsletter-form input{
+    width:100%;
+}
+.newsletter-form button{
+    width:100%;
+}
+/* ---------------- CONTACT ---------------- */
+.contact-info{
+    text-align:center;
+}
+.contact-details{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+.contact-form{
+    width:100%;
+}
+/* ---------------- FOOTER ---------------- */
+.footer-container{
+    grid-template-columns:1fr;
+    text-align:center;
+}
+.social-icons{
+    justify-content:center;
+}
+}
+/* ==========================================================
+                    MOBILE DEVICES (576px)
+========================================================== */
+@media (max-width:576px){
+/* ---------------- GENERAL ---------------- */
+body{
+    font-size:15px;
+}
+section{
+    padding:70px 0;
+}
+.container{
+    width:92%;
+}
+.section-title{
+    margin-bottom:40px;
+}
+.section-title span{
+    font-size:13px;
+}
+.section-title h2{
+    font-size:28px;
+    line-height:1.3;
+}
+.section-title p{
+    font-size:14px;
+}
+/* ---------------- NAVBAR ---------------- */
+header{
+    padding:0 10px;
+}
+.logo{
+    font-size:22px;
+}
+.nav-menu{
+    flex-direction:column;
+    align-items:center;
+    gap:15px;
+}
+.nav-menu a{
+    font-size:15px;
+}
+.nav-buttons{
+    width:100%;
+}
+.login-btn,
+.signup-btn{
+    width:100%;
+    max-width:220px;
+}
+/* ---------------- HERO ---------------- */
+.hero{
+    padding-top:200px;
+    gap:40px;
+}
+.hero h1{
+    font-size:32px;
+    line-height:1.35;
+}
+.hero p{
+    font-size:15px;
+}
+.hero-tag{
+    font-size:13px;
+    padding:8px 16px;
+}
+.hero-buttons{
+    width:100%;
+}
+.primary-btn,
+.secondary-btn{
+    width:100%;
+    max-width:260px;
+}
+.analysis-card{
+    width:100%;
+}
+.analysis-info{
+    padding:20px;
+}
+.analysis-info h3{
+    font-size:20px;
+}
+.analysis-info p{
+    font-size:14px;
+}
+.hero-stats{
+    gap:18px;
+}
+.stat-box{
+    width:100%;
+    max-width:260px;
+    padding:20px;
+}
+.stat-box h2{
+    font-size:28px;
+}
+/* ---------------- TRUSTED ---------------- */
+.company-logos{
+    grid-template-columns:1fr;
+}
+.company-card{
+    padding:30px 20px;
+}
+/* ---------------- SERVICES ---------------- */
+.service-card{
+    padding:28px;
+}
+.service-card i{
+    width:65px;
+    height:65px;
+    font-size:26px;
+}
+.service-card h3{
+    font-size:22px;
+}
+/* ---------------- FEATURES ---------------- */
+.feature-content{
+    text-align:center;
+}
+.feature-content h2{
+    font-size:30px;
+}
+.feature-content p{
+    font-size:15px;
+}
+.feature-list{
+    gap:15px;
+}
+.feature-item{
+    justify-content:flex-start;
+}
+/* ---------------- WORKFLOW ---------------- */
+.workflow-card{
+    padding:30px 20px;
+}
+.workflow-card h3{
+    font-size:22px;
+}
+.workflow-card i{
+    width:70px;
+    height:70px;
+    font-size:28px;
+}
+/* ---------------- DEMO ---------------- */
+.demo-left h2{
+    font-size:30px;
+}
+.upload-box{
+    padding:30px 20px;
+}
+.upload-box i{
+    font-size:48px;
+}
+/* ---------------- DASHBOARD ---------------- */
+.dashboard-card{
+    border-radius:16px;
+}
+/* ---------------- STATISTICS ---------------- */
+.stats-grid{
+    grid-template-columns:1fr;
+}
+.stats-card{
+    padding:28px;
+}
+.stats-card h2{
+    font-size:34px;
+}
+/* ---------------- CTA ---------------- */
+.banner-container{
+    text-align:center;
+}
+.banner-container h2{
+    font-size:30px;
+}
+.banner-container .primary-btn{
+    width:100%;
+    max-width:260px;
+}
+/* ---------------- TESTIMONIALS ---------------- */
+.testimonial-card{
+    padding:30px 20px;
+}
+.testimonial-card img{
+    width:80px;
+    height:80px;
+}
+/* ---------------- FAQ ---------------- */
+.faq-item{
+    padding:20px;
+}
+.faq-item h3{
+    font-size:18px;
+}
+/* ---------------- CONTACT ---------------- */
+.contact-info h2{
+    font-size:30px;
+}
+.contact-form input,
+.contact-form textarea{
+    padding:15px;
+    font-size:15px;
+}
+/* ---------------- NEWSLETTER ---------------- */
+.newsletter-box{
+    padding:30px 20px;
+}
+.newsletter-box h2{
+    font-size:28px;
+}
+.newsletter-form{
+    width:100%;
+}
+.newsletter-form input,
+.newsletter-form button{
+    width:100%;
+}
+/* ---------------- FOOTER ---------------- */
+.footer-logo h2{
+    font-size:28px;
+}
+.footer-links h3,
+.footer-social h3{
+    font-size:20px;
+}
+.footer-bottom{
+    font-size:14px;
+}
+}
+/* ==========================================================
+                EXTRA SMALL DEVICES (400px)
+========================================================== */
+@media (max-width:400px){
+/* ---------------- GENERAL ---------------- */
+body{
+    font-size:14px;
+}
+.container{
+    width:95%;
+}
+section{
+    padding:60px 0;
+}
+/* ---------------- LOGO ---------------- */
+.logo{
+    font-size:20px;
+}
+/* ---------------- NAVIGATION ---------------- */
+.nav-menu{
+    gap:12px;
+}
+.nav-menu a{
+    font-size:14px;
+}
+.login-btn,
+.signup-btn{
+    width:100%;
+    font-size:14px;
+    padding:12px;
+}
+/* ---------------- HERO ---------------- */
+.hero{
+    padding-top:220px;
+}
+.hero h1{
+    font-size:28px;
+}
+.hero p{
+    font-size:14px;
+}
+.hero-tag{
+    font-size:12px;
+    padding:8px 14px;
+}
+.primary-btn,
+.secondary-btn{
+    width:100%;
+    font-size:15px;
+    padding:14px;
+}
+.analysis-card{
+    border-radius:18px;
+}
+.analysis-info{
+    padding:18px;
+}
+.analysis-info h3{
+    font-size:18px;
+}
+.analysis-info p{
+    font-size:13px;
+}
+.stat-box{
+    padding:18px;
+}
+.stat-box h2{
+    font-size:24px;
+}
+/* ---------------- SECTION TITLES ---------------- */
+.section-title h2{
+    font-size:24px;
+}
+.section-title p{
+    font-size:13px;
+}
+/* ---------------- COMPANY ---------------- */
+.company-card{
+    padding:24px;
+}
+.company-card i{
+    font-size:36px;
+}
+/* ---------------- SERVICES ---------------- */
+.service-card{
+    padding:24px;
+}
+.service-card h3{
+    font-size:20px;
+}
+.service-card p{
+    font-size:14px;
+}
+/* ---------------- FEATURES ---------------- */
+.feature-content h2{
+    font-size:26px;
+}
+.feature-item{
+    padding:12px;
+}
+.feature-item span{
+    font-size:14px;
+}
+/* ---------------- WORKFLOW ---------------- */
+.workflow-card{
+    padding:25px 18px;
+}
+.workflow-card i{
+    width:60px;
+    height:60px;
+    font-size:24px;
+}
+/* ---------------- DEMO ---------------- */
+.upload-box{
+    padding:25px 15px;
+}
+.upload-box h3{
+    font-size:20px;
+}
+.upload-box p{
+    font-size:14px;
+}
+/* ---------------- STATS ---------------- */
+.stats-card{
+    padding:25px;
+}
+.stats-card h2{
+    font-size:30px;
+}
+/* ---------------- TESTIMONIAL ---------------- */
+.testimonial-card{
+    padding:24px 18px;
+}
+.testimonial-card img{
+    width:70px;
+    height:70px;
+}
+.testimonial-card h3{
+    font-size:20px;
+}
+/* ---------------- FAQ ---------------- */
+.faq-item{
+    padding:18px;
+}
+.faq-item h3{
+    font-size:17px;
+}
+/* ---------------- CONTACT ---------------- */
+.contact-info h2{
+    font-size:26px;
+}
+.contact-form input,
+.contact-form textarea{
+    padding:14px;
+    font-size:14px;
+}
+/* ---------------- NEWSLETTER ---------------- */
+.newsletter-box{
+    padding:25px 18px;
+}
+.newsletter-box h2{
+    font-size:24px;
+}
+.newsletter-form input{
+    font-size:14px;
+}
+/* ---------------- FOOTER ---------------- */
+.footer-logo h2{
+    font-size:24px;
+}
+.footer-links h3{
+    font-size:18px;
+}
+.footer-links ul li a{
+    font-size:14px;
+}
+.footer-bottom{
+    font-size:13px;
+}
+.social-icons{
+    gap:10px;
+}
+.social-icons a{
+    width:40px;
+    height:40px;
+}
+.social-icons i{
+    font-size:16px;
+}
+}
+/* ==========================================================
+                IMAGE RESPONSIVENESS
+========================================================== */
+img{
+    max-width:100%;
+    height:auto;
+}
+/* ==========================================================
+                TABLE RESPONSIVENESS
+========================================================== */
+table{
+    width:100%;
+    overflow-x:auto;
+    display:block;
+}
+/* ==========================================================
+                OVERFLOW FIX
+========================================================== */
+html,
+body{
+    overflow-x:hidden;
+}
+/* ==========================================================
+                INPUT RESPONSIVENESS
+========================================================== */
+input,
+textarea,
+button{
+    max-width:100%;
+}
+/* ==========================================================
+                FLEX FIXES
+========================================================== */
+.hero,
+.feature-container,
+.demo-container,
+.contact-container,
+.banner-container,
+.newsletter-box{
+    flex-wrap:wrap;
+}
+/* ==========================================================
+                GRID FIXES
+========================================================== */
+.company-logos,
+.service-grid,
+.workflow-grid,
+.stats-grid,
+.testimonial-grid{
+    width:100%;
+}

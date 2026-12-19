@@ -1,0 +1,263 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Inbox | DeepGuard AI</title>
+
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #050816;
+            color: #F8FAFC;
+        }
+
+        .inbox-container {
+            padding: 35px;
+        }
+
+        .inbox-heading {
+            margin-bottom: 25px;
+        }
+
+        .inbox-heading h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .inbox-heading p {
+            color: #94A3B8;
+        }
+
+        .inbox-stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card, .inbox-panel {
+            background: rgba(17, 24, 39, .85);
+            border: 1px solid rgba(255,255,255,.08);
+            border-radius: 14px;
+            padding: 22px;
+        }
+
+        .stat-card p {
+            color: #94A3B8;
+            font-size: 13px;
+        }
+
+        .stat-card h2 {
+            font-size: 27px;
+            margin-top: 8px;
+        }
+
+        .inbox-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .inbox-toolbar select, .inbox-toolbar input {
+            background: #0F172A;
+            color: #F8FAFC;
+            border: 1px solid rgba(255,255,255,.12);
+            border-radius: 8px;
+            padding: 10px 12px;
+        }
+
+        .refresh-btn, .status-btn {
+            border: none;
+            border-radius: 8px;
+            padding: 10px 15px;
+            color: white;
+            cursor: pointer;
+            background: linear-gradient(135deg,#E11D48,#8B5CF6);
+            font-family: inherit;
+        }
+
+        .message-list {
+            display: grid;
+            gap: 15px;
+        }
+
+        .message-card {
+            background: rgba(15,23,42,.8);
+            border: 1px solid rgba(255,255,255,.08);
+            border-radius: 12px;
+            padding: 18px;
+        }
+
+        .message-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .message-card h3 {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .message-card p {
+            color: #CBD5E1;
+            font-size: 13px;
+            margin-top: 9px;
+            overflow-wrap: anywhere;
+        }
+
+        .message-meta {
+            color: #64748B !important;
+            font-size: 12px !important;
+        }
+
+        .status-label {
+            display: inline-block;
+            border-radius: 20px;
+            padding: 5px 11px;
+            background: rgba(225,29,72,.15);
+            color: #FDA4AF;
+            font-size: 11px;
+        }
+
+        .message-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-top: 16px;
+        }
+
+        .message-actions select {
+            background: #0F172A;
+            color: white;
+            border: 1px solid rgba(255,255,255,.15);
+            padding: 9px;
+            border-radius: 7px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 45px 15px;
+            color: #94A3B8;
+        }
+
+        .empty-state i {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .notice {
+            color: #CBD5E1;
+            font-size: 13px;
+            margin-bottom: 16px;
+        }
+
+        @media(max-width: 700px) {
+            .inbox-container { padding: 18px; }
+            .inbox-stats { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="inbox-container">
+
+    <div class="inbox-heading">
+        <h1><i class="fa-solid fa-inbox"></i> Team Inbox</h1>
+        <p>Manage Contact Us messages and Support Desk tickets.</p>
+    </div>
+
+    <div class="inbox-stats">
+        <div class="stat-card">
+            <p>Total Messages & Tickets</p>
+            <h2 id="totalCount">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Pending</p>
+            <h2 id="pendingCount">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Resolved</p>
+            <h2 id="resolvedCount">0</h2>
+        </div>
+    </div>
+
+    <div class="inbox-panel">
+        <div class="inbox-toolbar">
+            <h2>All Submissions</h2>
+
+            <div>
+                <select id="typeFilter">
+                    <option value="all">All Messages</option>
+                    <option value="contact">Contact Messages</option>
+                    <option value="support">Support Tickets</option>
+                </select>
+
+                <button class="refresh-btn" id="refreshBtn">
+                    <i class="fa-solid fa-rotate"></i> Refresh
+                </button>
+            </div>
+        </div>
+
+        <p class="notice" id="inboxNotice">Connecting to the inbox...</p>
+
+        <div class="message-list" id="messageList">
+            <div class="empty-state">
+                <i class="fa-solid fa-spinner fa-spin"></i>
+                <p>Loading submissions...</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script src="js/auth.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    const messageList = document.getElementById("messageList");
+    const notice = document.getElementById("inboxNotice");
+
+    // The backend admin APIs will be connected in our next step.
+    // Do not display fake messages or claim the inbox is connected yet.
+
+    document.getElementById("refreshBtn").addEventListener("click", loadInbox);
+    document.getElementById("typeFilter").addEventListener("change", loadInbox);
+
+    async function loadInbox() {
+        messageList.innerHTML = `
+            <div class="empty-state">
+                <i class="fa-solid fa-lock"></i>
+                <p>The secure Team Inbox API is not connected yet.</p>
+            </div>
+        `;
+
+        notice.textContent =
+            "The page layout is ready. Backend connection is the next step.";
+
+        document.getElementById("totalCount").textContent = "—";
+        document.getElementById("pendingCount").textContent = "—";
+        document.getElementById("resolvedCount").textContent = "—";
+    }
+
+    loadInbox();
+});
+</script>
+
+</body>
+</html>

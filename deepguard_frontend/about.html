@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | DeepGuard AI</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <!-- Shared Dashboard CSS -->
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-logo">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>DeepGuard AI</span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <p class="nav-title">MAIN MENU</p>
+            <a href="dashboard.html" class="nav-item">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="history.html" class="nav-item">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                <span>History</span>
+            </a>
+            <a href="result.html" class="nav-item">
+                <i class="fa-solid fa-file-circle-check"></i>
+                <span>Results</span>
+            </a>
+
+            <p class="nav-title second-title">ACCOUNT</p>
+            <a href="about.html" class="nav-item active">
+                <i class="fa-solid fa-circle-info"></i>
+                <span>About</span>
+            </a>
+            <a href="contact.html" class="nav-item">
+                <i class="fa-solid fa-headset"></i>
+                <span>Support</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="#" class="settings-link">
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </a>
+            <a href="index.html" class="logout-link">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="dashboard-header">
+            <div class="header-title">
+                <h2>System Architecture</h2>
+                <p>Multi-stage facial isolation, PyTorch inference, and explainable AI</p>
+            </div>
+            <div class="header-user">
+                <div class="user-profile">
+                    <div class="user-avatar">
+                        <i class="fa-solid fa-user-shield"></i>
+                    </div>
+                    <div class="user-details">
+                        <strong>Forensic Engine</strong>
+                        <small>v2.4 Active</small>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="dashboard-content">
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon purple">
+                        <i class="fa-solid fa-crop-simple"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-title">Step 01</span>
+                        <h3 class="stat-value" style="font-size: 1.1rem; margin-top: 4px;">YuNet Face Crop</h3>
+                    </div>
+                    <p style="color: #94a3b8; font-size: 0.82rem; margin: 12px 0 0 0; line-height: 1.5;">
+                        Sub-millisecond landmark alignment isolates facial bounding boxes and discards irrelevant background data.
+                    </p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="fa-solid fa-microchip"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-title">Step 02</span>
+                        <h3 class="stat-value" style="font-size: 1.1rem; margin-top: 4px;">EfficientNet-B0</h3>
+                    </div>
+                    <p style="color: #94a3b8; font-size: 0.82rem; margin: 12px 0 0 0; line-height: 1.5;">
+                        PyTorch convolutional backbone evaluates synthetic boundary artifacts and frequency distortions.
+                    </p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon red">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-title">Step 03</span>
+                        <h3 class="stat-value" style="font-size: 1.1rem; margin-top: 4px;">Grad-CAM Heatmap</h3>
+                    </div>
+                    <p style="color: #94a3b8; font-size: 0.82rem; margin: 12px 0 0 0; line-height: 1.5;">
+                        Class activation gradients highlight anomalous regions directly onto the target facial crop.
+                    </p>
+                </div>
+            </section>
+
+            <section class="recent-card" style="margin-top: 24px;">
+                <div class="recent-header">
+                    <div>
+                        <h3>Core Pipeline Specifications</h3>
+                        <p>Underlying runtime parameters and persistence layers</p>
+                    </div>
+                </div>
+
+                <div class="table-responsive" style="padding: 10px 0;">
+                    <table class="recent-table">
+                        <thead>
+                            <tr>
+                                <th>Module</th>
+                                <th>Framework / Engine</th>
+                                <th>Operational Scope</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="font-weight: 600; color: #f8fafc;">Biometric Isolation</td>
+                                <td>OpenCV YuNet (ONNX)</td>
+                                <td>Multi-face localization & crop</td>
+                                <td><span class="badge-authentic" style="display:inline-block; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; color: #10b981; background: rgba(16,185,129,0.15);">READY</span></td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: 600; color: #f8fafc;">Feature Extractor</td>
+                                <td>PyTorch 2.x</td>
+                                <td>Deep convolutional discrimination</td>
+                                <td><span class="badge-authentic" style="display:inline-block; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; color: #10b981; background: rgba(16,185,129,0.15);">READY</span></td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: 600; color: #f8fafc;">Audit Trail</td>
+                                <td>SQLite3 Engine</td>
+                                <td>Dossier persistence & logging</td>
+                                <td><span class="badge-authentic" style="display:inline-block; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; color: #10b981; background: rgba(16,185,129,0.15);">READY</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+</div>
+
+</body>
+</html>

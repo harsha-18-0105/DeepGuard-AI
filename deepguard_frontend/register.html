@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Create Account | DeepGuard AI</title>
+    <!-- Google Font -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <!-- Register CSS -->
+    <link rel="stylesheet" href="css/register.css">
+</head>
+<body>
+    <!-- =========================================
+                    REGISTER PAGE
+    ========================================== -->
+    <main class="register-page">
+        <!-- Back To Home -->
+        <a href="index.html" class="back-home">
+            <i class="fa-solid fa-arrow-left"></i>
+            Back to Home
+        </a>
+        <!-- =====================================
+                    REGISTER CONTAINER
+        ====================================== -->
+        <div class="register-container">
+            <!-- =================================
+                    LEFT INFORMATION
+            ================================== -->
+            <div class="register-info">
+                <!-- Logo -->
+                <div class="register-logo">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>DeepGuard AI</span>
+                </div>
+                <h1>
+                    Create Your
+                    <span>DeepGuard Account</span>
+                </h1>
+                <p>
+                    Join DeepGuard AI and access powerful
+                    AI-based image verification and
+                    deepfake detection tools.
+                </p>
+                <!-- Benefits -->
+                <div class="register-benefits">
+                    <div class="benefit-item">
+                        <div class="benefit-icon">
+                            <i class="fa-solid fa-image"></i>
+                        </div>
+                        <div>
+                            <h3>Verify Images</h3>
+                            <p>
+                                Analyze images for authenticity.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+                        <div>
+                            <h3>Track Results</h3>
+                            <p>
+                                Keep your verification history.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">
+                            <i class="fa-solid fa-user-shield"></i>
+                        </div>
+                        <div>
+                            <h3>Protected Account</h3>
+                            <p>
+                                Secure access to your dashboard.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- =================================
+                    REGISTER CARD
+            ================================== -->
+            <div class="register-card">
+                <!-- Header -->
+                <div class="register-header">
+                    <div class="register-icon">
+                        <i class="fa-solid fa-user-plus"></i>
+                    </div>
+                    <h2>Create Account</h2>
+                    <p>
+                        Start your DeepGuard journey
+                    </p>
+                </div>
+                <!-- =================================
+                        REGISTER FORM
+                ================================== -->
+                <form id="registerForm">
+                    <!-- Full Name -->
+                    <div class="form-group">
+                        <label for="fullName">
+                            Full Name
+                        </label>
+                        <div class="input-box">
+                            <i class="fa-regular fa-user"></i>
+                            <input
+                                type="text"
+                                id="fullName"
+                                placeholder="Enter your full name"
+                                required>
+                        </div>
+                    </div>
+                    <!-- Email -->
+                    <div class="form-group">
+                        <label for="email">
+                            Email Address
+                        </label>
+                        <div class="input-box">
+                            <i class="fa-regular fa-envelope"></i>
+                            <input
+                                type="email"
+                                id="email"
+                                placeholder="Enter your email"
+                                required>
+                        </div>
+                    </div>
+                    <!-- Password -->
+                    <div class="form-group">
+                        <label for="password">
+                            Password
+                        </label>
+                        <div class="input-box">
+                            <i class="fa-solid fa-lock"></i>
+                            <input
+                                type="password"
+                                id="password"
+                                placeholder="Create a password"
+                                required>
+                            <button
+                                type="button"
+                                class="toggle-password"
+                                id="togglePassword">
+                                <i class="fa-regular fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Confirm Password -->
+                    <div class="form-group">
+                        <label for="confirmPassword">
+                            Confirm Password
+                        </label>
+                        <div class="input-box">
+                            <i class="fa-solid fa-lock"></i>
+                            <input
+                                type="password"
+                                id="confirmPassword"
+                                placeholder="Confirm your password"
+                                required>
+                            <button
+                                type="button"
+                                class="toggle-password"
+                                id="toggleConfirmPassword">
+                                <i class="fa-regular fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Terms -->
+                    <div class="terms">
+                        <label>
+                            <input
+                                type="checkbox"
+                                id="terms"
+                                required>
+                            <span>
+                                I agree to the
+                                <a href="#">
+                                    Terms & Conditions
+                                </a>
+                                and
+                                <a href="#">
+                                    Privacy Policy
+                                </a>
+                            </span>
+                        </label>
+                    </div>
+                    <!-- Create Account -->
+                    <button
+                        type="submit"
+                        class="register-button">
+                        <span>Create Account</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </form>
+                <!-- Divider -->
+                <div class="divider">
+                    <span>OR</span>
+                </div>
+                <!-- Google -->
+                <button
+                    type="button"
+                    class="google-button">
+                    <i class="fa-brands fa-google"></i>
+                    Sign up with Google
+                </button>
+                <!-- Login -->
+                <div class="login-link">
+                    <span>
+                        Already have an account?
+                    </span>
+                    <a href="login.html">
+                        Sign In
+                    </a>
+                </div>
+                <!-- Security -->
+                <div class="security-notice">
+                    <i class="fa-solid fa-lock"></i>
+                    Your information is securely handled
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- JavaScript -->
+     <script src="js/auth.js"></script>
+    <script src="js/register.js"></script>
+</body>
+</html>

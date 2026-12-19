@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DeepGuard - AI Forensic Verification Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="dashboard">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">🛡️</div>
+        <div>
+          <h1>DeepGuard Forensic Lab</h1>
+          <p>AI-Powered Face Authentication & Generative Artifact Analysis</p>
+        </div>
+      </div>
+      <div class="model-select-wrapper">
+        <label for="modelSelect">Detection Engine:</label>
+        <select id="modelSelect">
+          <option value="efficientnet" selected>EfficientNet-B0 (Benchmark - 99.73%)</option>
+          <option value="mobilenet">MobileNetV2 (Edge Baseline - 92.27%)</option>
+        </select>
+      </div>
+    </header>
+
+    <main class="grid-layout">
+      <!-- Media Ingestion Section -->
+      <section class="card input-card">
+        <h2>1. Media Ingestion</h2>
+        <div class="btn-group">
+          <button type="button" class="btn btn-secondary" onclick="openFilePicker()">📁 Browse Photo</button>
+          <button type="button" class="btn btn-secondary" id="camToggleBtn" onclick="toggleWebcam()">📷 Live Camera</button>
+          <button type="button" class="btn btn-primary" id="snapBtn" style="display:none;" onclick="captureSnapshot()">📸 Capture Frame</button>
+          <input type="file" id="filePicker" accept="image/png, image/jpeg, image/jpg, image/webp" style="display:none;" onchange="handleFileSelected(event)">
+        </div>
+
+        <video id="webcamView" autoplay playsinline style="display:none;"></video>
+        <canvas id="hiddenCanvas" style="display:none;"></canvas>
+
+        <div id="dropZone" class="drop-zone" onclick="openFilePicker()">
+          <span id="dropText">Drag & Drop Image or Click to Upload</span>
+        </div>
+
+        <button type="button" class="btn btn-action" id="verifyBtn" onclick="executeVerification()">Run Forensic Scan</button>
+      </section>
+
+      <!-- Forensic Report Panel -->
+      <section class="card output-card">
+        <h2>2. Forensic Report & Explainability</h2>
+        <div id="placeholderMsg" class="placeholder">Awaiting sample input for forensic evaluation.</div>
+
+        <div id="resultsContent" style="display: none;">
+          <div class="verdict-banner" id="verdictBanner">
+            <span id="verdictTag"></span>
+            <span id="confidenceTag" class="confidence-val"></span>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-item">
+              <span class="m-label">Synthetic (Fake) Probability</span>
+              <span class="m-val" id="fakeProb"></span>
+            </div>
+            <div class="metric-item">
+              <span class="m-label">Authentic (Real) Probability</span>
+              <span class="m-val" id="realProb"></span>
+            </div>
+            <div class="metric-item">
+              <span class="m-label">Inference Latency</span>
+              <span class="m-val" id="latencyVal"></span>
+            </div>
+            <div class="metric-item">
+              <span class="m-label">Auto Face Cropping</span>
+              <span class="m-val" id="faceDetectStatus"></span>
+            </div>
+          </div>
+
+          <div class="comparison-view">
+            <div class="img-box">
+              <h4>Isolated Face Region</h4>
+              <img id="croppedFaceImg" src="" alt="Cropped Face">
+            </div>
+            <div class="img-box">
+              <h4>Grad-CAM Artifact Heatmap</h4>
+              <img id="gradcamImg" src="" alt="Grad-CAM Overlay">
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Session Audit Log -->
+    <section class="card history-card">
+      <div class="history-header">
+        <h2>3. Session Audit Log</h2>
+        <button class="btn btn-sm" onclick="loadAuditHistory()">Refresh History</button>
+      </div>
+      <table class="audit-table">
+        <thead>
+          <tr>
+            <th>Timestamp</th>
+            <th>Engine</th>
+            <th>Verdict</th>
+            <th>Confidence</th>
+            <th>Latency</th>
+          </tr>
+        </thead>
+        <tbody id="auditTableBody">
+          <tr><td colspan="5" style="text-align:center;">No verification sessions logged yet.</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
